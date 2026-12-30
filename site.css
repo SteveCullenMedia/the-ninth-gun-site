@@ -1,0 +1,88 @@
+/* The game's brand (brand/tokens.css). Fonts are served from this site: no request to anyone else. */
+@font-face{font-family:"TF Stencil";src:url(fonts/big-shoulders-stencil-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"TF UI";src:url(fonts/barlow-condensed-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"TF UI";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--night:#0B0F17;--gunmetal:#1A1F2E;--sea:#0E3A40;--foam:#7FD1CB;--violet:#3A2F4E;--slate:#5B6275;--haze:#AEB6C8;--ember:#FF7A1F;--white:#FFF4E0;--alarm:#FF6A5C;--cut:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--night);color:var(--white);font:400 19px/1.45 "TF UI";overflow-wrap:break-word}
+main,footer{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--foam)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:var(--gunmetal);padding:8px 12px;z-index:2}
+h1,h2,h3{font-family:"TF Stencil";font-weight:900;text-transform:uppercase;letter-spacing:.04em;line-height:1.05;margin:0 0 10px}
+h1{font-size:clamp(34px,8vw,56px)}
+h2{font-size:clamp(28px,6vw,40px)}
+h3{font-size:23px}
+p{margin:0 0 14px}
+section{margin:52px 0 0}
+/* The first screen: logo, line, picture, pitch and Play, with no scrolling (site/check.cjs holds it to that). */
+.hero{text-align:center;padding-top:18px}
+.hero h1{margin:0 auto 4px;max-width:440px;line-height:0}
+.hero h1 img{width:100%;height:auto}
+.kicker{font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--haze);font-size:clamp(15px,3.8vw,19px);margin-bottom:16px}
+.shot{display:block;width:100%;height:auto;background:var(--gunmetal);border:1px solid var(--violet)}
+.lead{border-color:var(--slate)}
+.pitch{font-size:clamp(20px,4.4vw,24px);max-width:720px;margin:18px auto;text-wrap:pretty}
+/* An upright phone: a smaller logo, so that Play is reached with the browser's bars up too. */
+@media (max-width:600px){.hero{padding-top:14px}.hero h1{max-width:290px}.kicker{font-size:13px;letter-spacing:.1em;margin-bottom:12px}.pitch{font-size:19px;line-height:1.35;margin:12px auto}}
+/* Lying wide: the words beside the picture, the two filling the screen. */
+@media (min-width:720px) and (orientation:landscape){
+  main{max-width:1320px}
+  main > section{max-width:1000px;margin-left:auto;margin-right:auto}
+  .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr repeat(5,auto) 1fr;column-gap:clamp(22px,3vw,44px);min-height:min(100vh,820px);min-height:min(100svh,820px);padding:12px 0;text-align:left}
+  .hero > *{grid-column:1;min-width:0}
+  .hero > picture{grid-column:2;grid-row:1 / -1;align-self:center}
+  .hero h1{grid-row:2;margin:0 0 6px;max-width:400px}
+  .hero .kicker{grid-row:3;font-size:clamp(13px,1.35vw,17px);letter-spacing:.11em;margin:0}
+  .hero .pitch{grid-row:4;margin:clamp(12px,2.6vh,22px) 0;font-size:clamp(18px,1.75vw,23px);line-height:1.38}
+  .hero .actions{grid-row:5;justify-content:flex-start;margin-bottom:10px}
+  .hero .small{grid-row:6;margin:0}
+  .lead{aspect-ratio:4/3;object-fit:cover;max-height:calc(100vh - 36px)}
+}
+.actions{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:center;align-items:center;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;font:600 20px/1.2 "TF UI";letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.go{background:var(--ember);color:var(--night)}
+.go:hover{background:#ff9347}
+.alt{background:var(--violet);color:var(--white)}
+.alt:hover{background:#4a3d63}
+/* a clipped button would clip its own focus ring */
+.btn:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--white)}
+.go:focus-visible{box-shadow:inset 0 0 0 3px var(--night)}
+.soon{display:inline-block;margin:0;padding:6px 14px;border:1px solid var(--foam);color:var(--foam);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:17px}
+.more{font-weight:600}
+.small{font-size:16px;color:var(--haze)}
+.signup{margin:40px auto 0;max-width:640px;background:var(--gunmetal);border-top:4px solid var(--ember);padding:18px 22px 10px}
+.signup .tab{margin:0 0 4px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:var(--foam)}
+.signup label{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row input[type=email]{flex:1 1 220px;min-width:0;min-height:50px;padding:8px 14px;font:400 20px "TF UI";background:var(--night);color:var(--white);border:1px solid var(--slate)}
+.status{min-height:1.45em;margin:8px 0 2px;font-weight:600;color:var(--foam)}
+.status.bad{color:var(--alarm)}
+.nights{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.nights h3{margin:10px 0 2px}
+.nights p{margin:0;color:var(--haze);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--slate);color:var(--haze);padding:1px 8px;white-space:nowrap}
+.tag.free{border-color:var(--foam);color:var(--foam)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:16px}
+.card{background:var(--gunmetal);border-top:4px solid var(--violet);padding:18px 20px 20px;display:flex;flex-direction:column;align-items:flex-start}
+.card.hot{border-top-color:var(--ember)}
+.card > .btn,.card > .soon{margin-top:auto}
+.more-list{margin:0 0 14px;padding-left:20px}
+.more-list li{margin:0 0 2px}
+footer{margin-top:60px;padding-top:24px;padding-bottom:40px;border-top:1px solid var(--violet);text-align:center;color:var(--haze);font-size:17px}
+footer a{display:inline-block;padding:8px 10px}
+.studio{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px;margin-bottom:4px}
+.mark{display:inline-block;width:35px;height:22px;background:currentColor;
+  -webkit-mask:url(img/studio-mark.png) center/contain no-repeat;mask:url(img/studio-mark.png) center/contain no-repeat}
+.doc main{max-width:760px}
+.home{margin:24px 0 26px}
+.home img{width:210px;height:auto}
+.doc h2{font-size:26px;margin-top:30px}
+.doc h3{margin:20px 0 4px;font-size:20px}
+table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--violet)}
+thead th{color:var(--haze);font-weight:600}
